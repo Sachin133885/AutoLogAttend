@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Teacher Dashboard</h1>
+        <a href="/logout"><button class="btn-danger">Logout</button></a>
+    </div>
+
+    <!-- TODAY CLASSES -->
+    <div class="card">
+        <h2>Today's Classes</h2>
+
+        {% for c in classes %}
+        <div style="margin-bottom:15px;">
+            <strong>{{ c.course }}</strong><br>
+            Time: {{ c.start }} - {{ c.end }}<br>
+            ID Range: {{ c.id_start }} → {{ c.id_end }}<br><br>
+
+            <a href="/teacher_report/{{ c.class_id }}">
+                <button class="btn-primary">Report</button>
+            </a>
+
+            <a href="/class_analytics/{{ c.class_id }}">
+                <button class="btn-warning">Analytics</button>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- ATTENDANCE -->
+    <div class="card">
+        <h2>Attendance</h2>
+
+        <table>
+            <tr>
+                <th>Class</th>
+                <th>Student</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Status</th>
+            </tr>
+
+            {% for a in attendance %}
+            <tr>
+                <td>{{ a.class_id }}</td>
+                <td>{{ a.student_id }}</td>
+                <td>{{ a.check_in }}</td>
+                <td>{{ a.check_out }}</td>
+                <td>{{ a.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

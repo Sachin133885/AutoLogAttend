@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoLogAttend Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AutoLogAttend Dashboard</h1>
+
+    <!-- ACTION BUTTONS -->
+    <div class="actions">
+        <a href="/generate" class="btn">Generate Attendance</a>
+        <a href="/download" class="btn download">Download CSV</a>
+        <a href="/logout" class="btn logout">Logout</a>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    {% if total is defined %}
+    <div class="cards">
+
+        <div class="card total">
+            <h2>{{ total }}</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="card present">
+            <h2>{{ present }}</h2>
+            <p>Present</p>
+        </div>
+
+        <div class="card absent">
+            <h2>{{ absent }}</h2>
+            <p>Absent</p>
+        </div>
+
+    </div>
+    {% endif %}
+
+    <!-- CLASS INFO -->
+    {% if class_info %}
+    <div class="class-info">
+        <h2>Class Information</h2>
+        <p><b>Course:</b> {{ class_info.course }}</p>
+        <p><b>Date:</b> {{ class_info.date }}</p>
+        <p><b>Time:</b> {{ class_info.start_time }} - {{ class_info.end_time }}</p>
+    </div>
+    {% endif %}
+
+    <!-- ADD STUDENT -->
+    <div class="form-box">
+        <h2>Add Student</h2>
+        <form method="POST" action="/add_student">
+            <input name="id" placeholder="Student ID" required>
+            <input name="name" placeholder="Name" required>
+            <input name="username" placeholder="Username" required>
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <!-- UPDATE CLASS -->
+    <div class="form-box">
+        <h2>Update Class Schedule</h2>
+        <form method="POST" action="/update_schedule">
+            <input name="course" placeholder="Course" required>
+            <input name="date" placeholder="YYYY-MM-DD" required>
+            <input name="start" placeholder="Start Time (HH:MM)" required>
+            <input name="end" placeholder="End Time (HH:MM)" required>
+            <button type="submit">Update</button>
+        </form>
+    </div>
+
+    <!-- ATTENDANCE TABLE -->
+    {% if attendance %}
+    <div class="table-box">
+        <h2>Attendance Report</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Login Time</th>
+                    <th>Logout Time</th>
+                    <th>Duration (min)</th>
+                    <th>Overlap (min)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in attendance %}
+                <tr>
+                    <td>{{ row.student_id }}</td>
+                    <td>{{ row.name }}</td>
+                    <td>{{ row.username }}</td>
+                    <td>{{ row.login_time }}</td>
+                    <td>{{ row.logout_time }}</td>
+                    <td>{{ row.duration if row.duration else row.session_duration_min }}</td>
+                    <td>{{ row.overlap if row.overlap else row.overlap_min }}</td>
+                    <td class="{{ row.status|lower }}">{{ row.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoLogAttend</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+
+.cards {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    color: #333;
+    padding: 30px;
+    border-radius: 12px;
+    width: 230px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>AutoLogAttend</h1>
+    <p>Smart Attendance Management System</p>
+
+    <div class="cards">
+
+        <!-- ADMIN -->
+        <a href="/admin" class="card">
+            <h2>👑 Admin</h2>
+            <p>Manage students & class schedule</p>
+        </a>
+
+        <!-- TEACHER -->
+        <a href="/teacher_login" class="card">
+            <h2>👨‍🏫 Teacher</h2>
+            <p>View students & attendance</p>
+        </a>
+
+        <!-- STUDENT -->
+        <a href="/student_login" class="card">
+            <h2>🎓 Student</h2>
+            <p>Check-in & Check-out attendance</p>
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Class</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Edit Class</h2>
+        <a href="/admin_dashboard"><button class="btn-secondary">Back</button></a>
+    </div>
+
+    <div class="card">
+
+        <form method="POST" class="form-grid">
+
+            <input type="text" name="class_id" value="{{ cls.class_id }}" readonly>
+
+            <input type="text" name="course" value="{{ cls.course }}" placeholder="Course" required>
+
+            <input type="date" name="date" value="{{ cls.date }}" required>
+
+            <input type="time" name="start" value="{{ cls.start }}" required>
+
+            <input type="time" name="end" value="{{ cls.end }}" required>
+
+            <input type="text" name="teacher_id" value="{{ cls.teacher_id }}" placeholder="Teacher ID" required>
+
+            <input type="text" name="id_start" value="{{ cls.id_start }}" placeholder="Start ID" required>
+
+            <input type="text" name="id_end" value="{{ cls.id_end }}" placeholder="End ID" required>
+
+            <button type="submit" class="btn-primary">Save Changes</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

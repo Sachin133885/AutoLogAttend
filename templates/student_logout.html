@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Check Out</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h1>Student Check Out</h1>
+            <p class="auth-subtitle">Enter your student ID and unique username</p>
+
+            {% if message %}
+                <div class="alert-error">{{ message }}</div>
+            {% endif %}
+
+            <form method="POST" class="auth-form">
+                <input type="text" name="student_id" placeholder="Student ID" required>
+                <input type="text" name="username" placeholder="Unique Linux Username" required>
+                <button type="submit" class="btn-primary full-width">Check Out</button>
+            </form>
+
+            <p class="auth-note"><a href="/student">Go to Student Check In</a></p>
+        </div>
+    </div>
+</body>
+</html>

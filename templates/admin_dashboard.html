@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Admin Dashboard</h1>
+        <a href="/logout"><button class="btn-danger">Logout</button></a>
+    </div>
+
+    <!-- STUDENTS -->
+    <div class="card">
+        <h2>Students</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Action</th>
+            </tr>
+
+            {% for s in students %}
+            <tr>
+                <td>{{ s.student_id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.username }}</td>
+                <td>{{ s.password }}</td>
+                <td>
+                    <a href="/edit_student/{{ s.student_id }}">
+                        <button class="btn-warning">Edit</button>
+                    </a>
+                    <a href="/delete_student/{{ s.student_id }}">
+                        <button class="btn-danger">Delete</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- TEACHERS -->
+    <div class="card">
+        <h2>Teachers</h2>
+        <table>
+            <tr>
+                <th>Teacher ID</th>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Action</th>
+            </tr>
+
+            {% for t in teachers %}
+            <tr>
+                <td>{{ t.teacher_id }}</td>
+                <td>{{ t.name }}</td>
+                <td>{{ t.username }}</td>
+                <td>{{ t.password }}</td>
+                <td>
+                    <a href="/edit_teacher/{{ t.teacher_id }}">
+                        <button class="btn-warning">Edit</button>
+                    </a>
+                    <a href="/delete_teacher/{{ t.teacher_id }}">
+                        <button class="btn-danger">Delete</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- CLASSES -->
+    <div class="card">
+        <h2>Classes</h2>
+        <table>
+            <tr>
+                <th>Class ID</th>
+                <th>Course</th>
+                <th>Date</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Teacher ID</th>
+                <th>ID Start</th>
+                <th>ID End</th>
+                <th>Action</th>
+            </tr>
+
+            {% for c in classes %}
+            <tr>
+                <td>{{ c.class_id }}</td>
+                <td>{{ c.course }}</td>
+                <td>{{ c.date }}</td>
+                <td>{{ c.start }}</td>
+                <td>{{ c.end }}</td>
+                <td>{{ c.teacher_id }}</td>
+                <td>{{ c.id_start }}</td>
+                <td>{{ c.id_end }}</td>
+                <td>
+                    <a href="/edit_class/{{ c.class_id }}">
+                        <button class="btn-warning">Edit</button>
+                    </a>
+                    <a href="/delete_class/{{ c.class_id }}">
+                        <button class="btn-danger">Delete</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- ATTENDANCE -->
+    <div class="card">
+        <h2>Attendance</h2>
+        <table>
+            <tr>
+                <th>Class ID</th>
+                <th>Student ID</th>
+                <th>Username</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Duration</th>
+                <th>Status</th>
+            </tr>
+
+            {% for a in attendance %}
+            <tr>
+                <td>{{ a.class_id }}</td>
+                <td>{{ a.student_id }}</td>
+                <td>{{ a.username }}</td>
+                <td>{{ a.check_in }}</td>
+                <td>{{ a.check_out }}</td>
+                <td>{{ a.duration }}</td>
+                <td>{{ a.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

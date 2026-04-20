@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Class Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Class Analytics: {{ class_id }}</h2>
+        <a href="/teacher_dashboard"><button class="btn-secondary">Back</button></a>
+    </div>
+
+    <div class="card">
+
+        <p><b>Total Students:</b> {{ total }}</p>
+        <p><b>Present:</b> {{ present }}</p>
+        <p><b>Absent:</b> {{ absent }}</p>
+        <p><b>Attendance %:</b> {{ percentage }}%</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

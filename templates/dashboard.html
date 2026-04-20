@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body{font-family:Arial;background:#f5f7fb;padding:30px}
+        .topbar{display:flex;justify-content:space-between;align-items:center}
+        .card{background:#fff;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+        table{width:100%;border-collapse:collapse}
+        th,td{border:1px solid #ddd;padding:10px}
+        th{background:#1f3c88;color:#fff}
+        input{padding:8px;margin:5px}
+        button{padding:8px 12px;background:#1f3c88;color:#fff;border:none}
+        .delete-btn{background:red;color:white;}
+        .edit-btn{background:#ff9800;color:white;}
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <h1>Admin Dashboard</h1>
+    <a href="/logout"><button>Logout</button></a>
+</div>
+
+<div class="card">
+    <h2>Add Student</h2>
+    <form method="POST" action="/add_student">
+        <input name="student_id" placeholder="Student ID" required>
+        <input name="name" placeholder="Name" required>
+        <input name="username" placeholder="Username" required>
+        <input name="password" placeholder="Password" required>
+        <button type="submit">Add Student</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Add Teacher</h2>
+    <form method="POST" action="/add_teacher">
+        <input name="teacher_id" placeholder="Teacher ID" required>
+        <input name="name" placeholder="Name" required>
+        <input name="username" placeholder="Username" required>
+        <input name="password" placeholder="Password" required>
+        <button type="submit">Add Teacher</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Add Class</h2>
+    <form method="POST" action="/add_class">
+        <input name="class_id" placeholder="Class ID" required>
+        <input name="course" placeholder="Course" required>
+        <input type="date" name="date" required>
+        <input type="time" name="start" required>
+        <input type="time" name="end" required>
+        <input name="teacher_id" placeholder="Teacher ID" required>
+        <input name="id_start" placeholder="Start ID (1001)" required>
+        <input name="id_end" placeholder="End ID (1050)" required>
+        <button type="submit">Add Class</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Students</h2>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Username</th><th>Password</th><th>Action</th></tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.student_id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.username }}</td>
+            <td>{{ s.password }}</td>
+            <td>
+                <a href="/edit_student/{{ s.student_id }}"><button class="edit-btn">Edit</button></a>
+                <a href="/delete_student/{{ s.student_id }}"><button class="delete-btn">Delete</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h2>Teachers</h2>
+    <table>
+        <tr><th>Teacher ID</th><th>Name</th><th>Username</th><th>Password</th><th>Action</th></tr>
+        {% for t in teachers %}
+        <tr>
+            <td>{{ t.teacher_id }}</td>
+            <td>{{ t.name }}</td>
+            <td>{{ t.username }}</td>
+            <td>{{ t.password }}</td>
+            <td>
+                <a href="/edit_teacher/{{ t.teacher_id }}"><button class="edit-btn">Edit</button></a>
+                <a href="/delete_teacher/{{ t.teacher_id }}"><button class="delete-btn">Delete</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h2>Classes</h2>
+    <table>
+        <tr><th>Class ID</th><th>Course</th><th>Date</th><th>Start</th><th>End</th><th>Teacher ID</th><th>ID Start</th><th>ID End</th><th>Action</th></tr>
+        {% for c in classes %}
+        <tr>
+            <td>{{ c.class_id }}</td>
+            <td>{{ c.course }}</td>
+            <td>{{ c.date }}</td>
+            <td>{{ c.start }}</td>
+            <td>{{ c.end }}</td>
+            <td>{{ c.teacher_id }}</td>
+            <td>{{ c.id_start }}</td>
+            <td>{{ c.id_end }}</td>
+            <td>
+                <a href="/edit_class/{{ c.class_id }}"><button class="edit-btn">Edit</button></a>
+                <a href="/delete_class/{{ c.class_id }}"><button class="delete-btn">Delete</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h2>Attendance</h2>
+    <table>
+        <tr><th>Class ID</th><th>Student ID</th><th>Username</th><th>Check In</th><th>Check Out</th><th>Duration</th><th>Status</th></tr>
+        {% for r in attendance %}
+        <tr>
+            <td>{{ r.class_id }}</td>
+            <td>{{ r.student_id }}</td>
+            <td>{{ r.username }}</td>
+            <td>{{ r.check_in }}</td>
+            <td>{{ r.check_out }}</td>
+            <td>{{ r.duration_minutes }}</td>
+            <td>{{ r.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

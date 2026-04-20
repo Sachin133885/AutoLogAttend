@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Teacher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Edit Teacher</h2>
+        <a href="/admin_dashboard"><button class="btn-secondary">Back</button></a>
+    </div>
+
+    <div class="card">
+
+        <form method="POST" class="form-grid">
+
+            <input type="text" name="teacher_id" value="{{ teacher.teacher_id }}" readonly>
+
+            <input type="text" name="name" value="{{ teacher.name }}" placeholder="Name" required>
+
+            <input type="text" name="username" value="{{ teacher.username }}" placeholder="Username" required>
+
+            <input type="text" name="password" value="{{ teacher.password }}" placeholder="Password" required>
+
+            <button type="submit" class="btn-primary">Save Changes</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

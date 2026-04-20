@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student History</title>
+    <style>
+        body {font-family: Arial; padding:20px;}
+        table {width:100%; border-collapse:collapse;}
+        th, td {border:1px solid #ddd; padding:10px;}
+        th {background:#1f3c88; color:white;}
+    </style>
+</head>
+<body>
+
+<h1>Attendance History</h1>
+
+<h3>Attendance %: {{ percentage }}%</h3>
+
+<table>
+<tr>
+<th>Class</th><th>Check In</th><th>Check Out</th><th>Status</th>
+</tr>
+
+{% for h in history %}
+<tr>
+<td>{{ h.class_id }}</td>
+<td>{{ h.check_in }}</td>
+<td>{{ h.check_out }}</td>
+<td>{{ h.status }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/student_dashboard"><button>Back</button></a>
+
+</body>
+</html>

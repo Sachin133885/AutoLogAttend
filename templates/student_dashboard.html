@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Student Dashboard</h2>
+        <a href="/logout"><button class="btn-danger">Logout</button></a>
+    </div>
+
+    <!-- Today's Classes -->
+    <div class="card">
+        <h3>Today's Classes</h3>
+
+        {% for c in classes %}
+        <div style="margin-top:15px;">
+            <b>{{ c.course }}</b><br>
+            Time: {{ c.start }} - {{ c.end }}<br><br>
+
+            <a href="/check_in"><button class="btn-success">Check In</button></a>
+            <a href="/check_out"><button class="btn-warning">Check Out</button></a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Attendance History -->
+    <div class="card">
+        <h3>Attendance History</h3>
+
+        {% if attendance %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Class</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for a in attendance %}
+                <tr>
+                    <td>{{ a.class_id }}</td>
+                    <td>{{ a.check_in }}</td>
+                    <td>{{ a.check_out }}</td>
+                    <td>{{ a.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+            <p style="margin-top:15px;">No attendance records found.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
